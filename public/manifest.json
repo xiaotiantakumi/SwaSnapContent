@@ -2,7 +2,7 @@
     "name": "URL本文抽出アプリ",
     "short_name": "URL抽出アプリ",
     "description": "URLからウェブページの本文を簡単に抽出できるアプリケーション",
-    "start_url": "/",
+    "start_url": "/url-extractor/",
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#3b82f6",

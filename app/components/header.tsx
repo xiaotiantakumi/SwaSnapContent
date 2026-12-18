@@ -16,11 +16,11 @@ export default function Header({
   title,
   description,
   showBackButton = false,
-  backHref = '/',
+  backHref = 'https://takumi-oda.com/',
   backLabel,
   onBackClick,
 }: HeaderProps = {}): React.JSX.Element {
-  const label = backLabel ?? (backHref === '/' ? 'アプリ選択に戻る' : 'もどる');
+  const label = backLabel ?? (backHref === 'https://takumi-oda.com/' ? 'ツール一覧に戻る' : 'もどる');
   const backClass =
     'inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300';
   return (
