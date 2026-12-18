@@ -19,6 +19,11 @@
     },
     "routes": [
         {
+            "route": "/",
+            "redirect": "https://takumi-oda.com/",
+            "statusCode": 301
+        },
+        {
             "route": "/sansu-100*",
             "redirect": "https://keisan.takumi-oda.com/",
             "statusCode": 301
