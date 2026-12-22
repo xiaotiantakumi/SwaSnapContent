@@ -56,7 +56,7 @@ export default defineConfig({
     },
     // API server for integration tests
     ...(process.env.WITH_API ? [{
-      command: 'cd api && npm run build && npx func start --port 7072 --cors true',
+      command: 'cd api && npm run build && func start --port 7072 --cors true',
       url: 'http://localhost:7072',
       reuseExistingServer: !process.env.CI,
       timeout: 120 * 1000, // Increased timeout for Azure Functions startup

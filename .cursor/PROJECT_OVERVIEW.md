@@ -370,7 +370,7 @@ cd api && npm run build    # 再ビルド
 #### メモリ制限エラー
 
 ```bash
-cd api && node --max-old-space-size=4096 $(npm bin)/func start
+cd api && NODE_OPTIONS=--max-old-space-size=4096 func start
 ```
 
 #### 認証エラー
