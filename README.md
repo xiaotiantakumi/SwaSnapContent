@@ -278,14 +278,10 @@ API が起動しない場合やエラーが発生する場合は、以下を試�
    大きなウェブページを処理すると、Node.js のメモリ制限に達することがあります。より大きなメモリ制限で実行してみてください：
 
    ```bash
-   # package.jsonのスクリプトを使用する場合（推奨）
-   cd api && node --max-old-space-size=4096 $(npm bin)/func start
-
-   # または、グローバルインストールされた場合
-   cd api && node --max-old-space-size=4096 func start
+   cd api && NODE_OPTIONS=--max-old-space-size=4096 func start
    ```
 
-   > 注: `node_modules/.bin/func start` はプロジェクトローカルの Azure Functions Core Tools を直接実行するコマンドです。環境によっては `$(npm bin)/func start` または `npx func start` が推奨されます。
+   > 注: `func` は Azure Functions Core Tools のグローバルインストールを使います (`npm i -g azure-functions-core-tools@4`)。このリポジトリの依存には含めていません。
 
 5. **「No job functions found」警告**：
    これは HTTP トリガー関数のみを使用している場合は無視して構いません。
