@@ -7,6 +7,7 @@ import {
 import { Readability } from '@mozilla/readability';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { Article } from '../models/article';
+import { assertHtmlDepth, PageLimitError, readHtmlWithLimit } from '../limits';
 
 // URLからメインコンテンツを抽出するAPI
 export const extractContent = app.http('extractContent', {
@@ -73,7 +74,8 @@ export const extractContent = app.http('extractContent', {
       context.log(
         `extractContent: URLからHTMLを取得しました (ステータスコード: ${response.status})`
       );
-      const html = await response.text();
+      const html = await readHtmlWithLimit(response);
+      assertHtmlDepth(html);
 
       // JSDOMからの不要な出力を抑制するためのVirtualConsole
       const virtualConsole = new VirtualConsole();
@@ -161,6 +163,13 @@ export const extractContent = app.http('extractContent', {
       };
     } catch (error) {
       context.error('extractContent: API エラーが発生しました', error);
+
+      if (error instanceof PageLimitError) {
+        return {
+          status: 400,
+          jsonBody: { error: error.message },
+        };
+      }
 
       return {
         status: 500,
